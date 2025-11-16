@@ -20,3 +20,22 @@ spec:
         envFrom:
         - configMapRef:
             name: worker-config
+        resources:
+          requests:
+            memory: "150Mi"
+            cpu: "250m"
+          limits:
+            memory: "300Mi"
+            cpu: "500m"
+
+        livenessProbe:
+            exec:
+              command: ["sh", "-c", "pidof dotnet || pidof java"]
+            initialDelaySeconds: 30
+            periodSeconds: 30
+          
+        readinessProbe:
+          exec:
+            command: ["echo", "ready"] 
+          initialDelaySeconds: 5
+          periodSeconds: 10

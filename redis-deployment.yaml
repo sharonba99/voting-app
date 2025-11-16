@@ -17,6 +17,25 @@ spec:
       containers:
       - image: redis:alpine
         name: redis
+        resources:
+          requests:
+            memory: "100Mi"
+            cpu: "100m"
+          limits:
+            memory: "200Mi"
+            cpu: "300m"
+
+        livenessProbe:
+            tcpSocket:
+              port: 6379            
+            initialDelaySeconds: 20
+            periodSeconds: 10   
+
+        readinessProbe:
+            exec:
+              command: ["redis-cli", "ping"]
+            initialDelaySeconds: 10
+            periodSeconds: 5
         ports:
         - containerPort: 6379
           name: redis
@@ -25,4 +44,6 @@ spec:
           name: redis-data
       volumes:
       - name: redis-data
-        emptyDir: {} 
+        emptyDir: {}
+
+        
