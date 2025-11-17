@@ -1,58 +1,56 @@
-# Voting App
+Voting App
 
 This repository contains the manifests and configurations needed to deploy the Voting App on Kubernetes using Minikube.
 
-## Overview
+Prerequisites
 
-The Voting App consists of two main components:
+Install the NGINX Ingress Controller:
 
-* **Vote UI** – A simple frontend where users can cast votes.
-* **Result UI** – A dashboard displaying the tally of votes.
+kubectl apply -f https://raw.githubusercontent.com/kubernetes/ingress-nginx/controller-v1.8.1/deploy/static/provider/cloud/deploy.yaml
 
-Both components are exposed using Ingress resources and can be accessed using custom hostnames.
+Kubernetes cluster (Minikube recommended)
 
-## Prerequisites
+kubectl installed and configured
 
-* Kubernetes cluster (Minikube recommended)
-* `kubectl` installed and configured
-* `minikube` installed
-* Administrator/root access to edit `/etc/hosts`
+minikube installed
 
-## Accessing the Application
+Administrator/root access to edit /etc/hosts
 
-To reach the application using the hostnames `vote.local` and `result.local`, follow these steps:
+Accessing the Application
 
-1. Start Minikube tunnel:
+To reach the application using the hostnames vote.local and result.local, follow these steps:
 
-   ```bash
-   minikube tunnel
-   ```
+Start Minikube tunnel:
 
-2. Copy the **external IP** of the Ingress service.
+minikube tunnel
 
-3. Edit your `/etc/hosts` file and map both hostnames to the external IP:
+Find the external IP of the Ingress by running:
 
-   ```
-   <EXTERNAL-IP> vote.local
-   <EXTERNAL-IP> result.local
-   ```
+kubectl get ingress
 
-## Deployment
+Copy the external IP of the Ingress service.
+
+Edit your /etc/hosts file and map both hostnames to the external IP:
+
+<EXTERNAL-IP> vote.local
+<EXTERNAL-IP> result.local
+
+Deployment
 
 Deploy all application manifests using:
 
-```bash
-kubectl apply -f .
-```
+kubectl apply -f . -n voting-app
 
 This will create all required Deployments, Services, and Ingress resources.
 
-## Notes
+Notes
 
-* Ingress may take a few moments to assign an external IP.
-* `minikube tunnel` must remain running to keep the external IP reachable.
+Ingress may take a few moments to assign an external IP.
 
-## Troubleshooting
+minikube tunnel must remain running to keep the external IP reachable.
 
-* If the UI loads without CSS/JS, ensure the Ingress annotation for `ingress.class` matches your environment.
-* Verify hostnames resolve correctly using `ping vote.local` or `ping result.local`.
+Troubleshooting
+
+If the UI loads without CSS/JS, ensure the Ingress annotation for ingress.class matches your environment.
+
+Verify hostnames resolve correctly using ping vote.local or ping result.local.
